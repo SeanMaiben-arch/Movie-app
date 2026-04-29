@@ -1,0 +1,7 @@
+{
+  "name": "G00474378",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
