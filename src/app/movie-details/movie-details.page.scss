@@ -1,0 +1,12 @@
+ion-button.home-button {
+  font-size: 1rem;
+  font-weight: 700;
+  min-width: 110px;
+  padding: 0 18px;
+  --border-radius: 18px;
+  --box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+ion-button.home-button::part(native) {
+  color: white;
+}
