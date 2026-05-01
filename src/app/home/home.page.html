@@ -1,20 +1,28 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
-    </ion-title>
+      G00474378
+   </ion-title>
+  
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true">                        <!-- Search Input, ionChange updates search dynamically without the user having to commit their entry  -->   
+<ion-input id="movie-search-input" label="Search for a movie by title" placeholder="Keyword/title" [(ngModel)]="searchTerm"></ion-input>
+ <ion-button (click)="search()">Search</ion-button>
+ <ion-button button="true" fill="clear" (click)="FavouritesPage()">View my favourites</ion-button>
+<ion-title class="ion-text-center">Check out trending movies!</ion-title>
+ <ion-card *ngFor="let movie of TrendingMovieData">
+  <img src="https://image.tmdb.org/t/p/w400/{{movie.poster_path}}" />
+  <ion-card-header>
+    <ion-card-title>{{movie.title}}</ion-card-title>
+    <ion-card-subtitle></ion-card-subtitle>
+  </ion-card-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card-content>
+   {{movie.overview}}
+  </ion-card-content>
+  <ion-button button="true" fill="clear" (click)="openMovie(movie)">View Details</ion-button>
+  <ion-button button ="true" fill="clear" (click)="addToFavourites(movie)">Add to Favourites</ion-button>
+</ion-card>
 </ion-content>
