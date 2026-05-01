@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>SearchResultsPage</ion-title>
+    <ion-button routerLink="/home" slot="end" fill="solid" color="primary">Home</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">SearchResultsPage</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+
+
+  <ion-card *ngFor="let movie of searchMovieInfo">
+  <img src="https://image.tmdb.org/t/p/w200/{{movie.poster_path}}" />
+  <ion-card-header>
+    <ion-card-title>{{movie.title}}</ion-card-title>
+    <ion-card-subtitle>released: {{movie.release_date}}</ion-card-subtitle>
+    <ion-button button="true" fill="clear" (click)="openMovie(movie)">View Details</ion-button>
+    <ion-button button ="true" fill="clear" (click)="addToFavourites(movie)">Add to Favourites</ion-button>
+  </ion-card-header>
+
